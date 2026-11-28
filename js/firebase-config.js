@@ -9,6 +9,7 @@
    4. Cola as tuas chaves abaixo e muda 'enabled' para true.
    ========================================================= */
 
+
 /* =========================================================
    CONFIGURAÇÃO FIREBASE (AUTH + CLOUD FIRESTORE)
    ========================================================= */
@@ -16,7 +17,7 @@
 window.VA_BACKEND_CONFIG = {
   enabled: true,
   firebaseConfig: {
-    apiKey: "AIzaSyDkVZ7r1PibmuU_Ob2S9WA0reLeZyYnqWo",
+    apiKey: "AIzaSyDkVZ7r1PibmuU_Ob2S9WA0reLeZyHnqWo",
     authDomain: "viralizouangola-f9bf9.firebaseapp.com",
     projectId: "viralizouangola-f9bf9",
     storageBucket: "viralizouangola-f9bf9.firebasestorage.app",
