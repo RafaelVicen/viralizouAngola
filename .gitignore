@@ -1,0 +1,12 @@
+# Segredos e variáveis de ambiente (NUNCA enviar para o GitHub)
+.env
+.env.*
+!.env.example
+
+# Ficheiros do sistema e editores
+.DS_Store
+Thumbs.db
+*.log
+
+
+

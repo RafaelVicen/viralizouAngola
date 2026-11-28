@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /gestao-va-9f4k2x.html
+Disallow: /js/

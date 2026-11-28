@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Contacto & Parcerias | Viralizou Angola</title>
+  <meta name="description" content="Entra em contacto com a equipa do Viralizou Angola para sugestões de pauta, publicidade e parcerias.">
+  <meta property="og:title" content="Contacto & Parcerias | Viralizou Angola">
+  <meta property="og:description" content="Entra em contacto com a equipa do Viralizou Angola para sugestões de pauta, publicidade e parcerias.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/banner.png">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8055697570320744" crossorigin="anonymous"></script>
+</head><body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Logótipo Viralizou Angola">
+        <span class="brand-name">Viralizou Angola</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" >Início</a></li>
+        <li><a href="noticias.html" >Notícias</a></li>
+        <li><a href="sobre.html" >Sobre</a></li>
+        <li><a href="contacto.html" class="active">Contacto</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://www.youtube.com/@ViralizouAngolaA" target="_blank" rel="noopener" class="btn btn-youtube" style="padding: 8px 14px; font-size: 0.85rem;">▶ YouTube</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-box">
+      <span class="slogan-badge">Fala Connosco</span>
+      <h1 style="font-size: 1.9rem; margin: 10px 0 12px;">Contacto & Parcerias</h1>
+      <p>
+        Tens uma sugestão de notícia, queres divulgar a tua marca ou propor uma parceria comercial com o <strong>Viralizou Angola</strong>? Preenche o formulário abaixo e a mensagem será enviada diretamente para o nosso e-mail oficial.
+      </p>
+
+      <div class="form-grid" style="margin-top: 24px;">
+        <form id="contactForm" action="https://formsubmit.co/ajax/rafaelquiosa5@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Nova Mensagem - Portal Viralizou Angola">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none">
+
+          <div class="form-group">
+            <label for="cName">O Teu Nome *</label>
+            <input type="text" id="cName" name="Nome" class="form-control" placeholder="Nome completo" required>
+          </div>
+
+          <div class="form-group">
+            <label for="cEmail">O Teu E-mail *</label>
+            <input type="email" id="cEmail" name="Email" class="form-control" placeholder="teuemail@exemplo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="cCountry">País</label>
+            <select id="cCountry" name="Pais" class="form-control">
+              <option value="Angola">Angola</option>
+              <option value="Brasil">Brasil</option>
+              <option value="Portugal">Portugal</option>
+              <option value="Moçambique">Moçambique</option>
+              <option value="Cabo Verde">Cabo Verde</option>
+              <option value="Outro">Outro País Lusófono</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cSubject">Assunto *</label>
+            <select id="cSubject" name="Assunto" class="form-control">
+              <option value="Sugestão de Notícia / Viral">Sugestão de Notícia / Viral</option>
+              <option value="Publicidade & Parcerias">Publicidade & Parcerias</option>
+              <option value="Direitos de Imagem / Esclarecimento">Direitos de Imagem / Esclarecimento</option>
+              <option value="Outro Assunto">Outro Assunto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cMessage">Mensagem *</label>
+            <textarea id="cMessage" name="Mensagem" rows="5" class="form-control" placeholder="Escreve aqui a tua mensagem..." required></textarea>
+          </div>
+
+          <button type="submit" id="sendContactBtn" class="btn btn-primary">Enviar Mensagem</button>
+          <p id="contactStatus" style="margin-top: 12px; font-size: 0.9rem; display: none;"></p>
+        </form>
+
+        <div style="background: #0D0D10; padding: 24px; border-radius: 14px; border: 1px solid var(--border-subtle);">
+          <h3 style="margin-bottom: 12px; color: var(--cyan);">Canais Diretos</h3>
+          <p style="font-size: 0.92rem;">
+            Acompanha as nossas publicações diárias e fala connosco através dos canais oficiais:
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin: 18px 0;">
+            <a href="https://www.youtube.com/@ViralizouAngolaA" target="_blank" rel="noopener" class="btn btn-youtube">▶ YouTube: @ViralizouAngolaA</a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="btn btn-facebook">f Facebook: Viralizou Angola</a>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Horário de atendimento editorial: Segunda a Domingo, das 09h00 às 22h00 (Horário de Luanda / WAT).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom: 12px;">
+            <img src="assets/logo.png" alt="Viralizou Angola">
+            <span class="brand-name">Viralizou Angola</span>
+          </a>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Se está a dar que falar, está aqui! Entretenimento, reality shows, entrevistas, polémicas e dicas digitais para todo o mundo lusófono.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Página Inicial</a></li>
+            <li><a href="noticias.html">Notícias</a></li>
+            <li><a href="sobre.html">Sobre Nós</a></li>
+            <li><a href="contacto.html">Contacto & Parcerias</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal & Transparência</h4>
+          <ul class="footer-links">
+            <li><a href="privacidade.html">Política de Privacidade</a></li>
+            <li><a href="privacidade.html#termos">Termos de Uso</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Segue-nos nas Redes</h4>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="https://www.youtube.com/@ViralizouAngolaA" target="_blank" rel="noopener" class="btn btn-youtube">
+              ▶ YouTube Oficial
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="btn btn-facebook">
+              f Página no Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 Viralizou Angola. Todos os direitos reservados. Conteúdo em Português para Angola, Brasil, Portugal, Moçambique, Cabo Verde e toda a Lusofonia.
+      </div>
+    </div>
+  </footer>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('sendContactBtn');
+      const status = document.getElementById('contactStatus');
+
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const country = document.getElementById('cCountry').value;
+      const subject = document.getElementById('cSubject').value;
+      const message = document.getElementById('cMessage').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'A enviar...';
+      status.style.display = 'block';
+      status.style.color = 'var(--cyan)';
+      status.textContent = 'A encaminhar a tua mensagem...';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/rafaelquiosa5@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            Nome: name,
+            Email: email,
+            Pais: country,
+            Assunto: subject,
+            Mensagem: message,
+            _subject: 'Viralizou Angola - ' + subject
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && (data.success === 'true' || data.success === true)) {
+          status.style.color = '#22c55e';
+          status.textContent = 'Mensagem enviada com sucesso! Entraremos em contacto em breve.';
+          form.reset();
+        } else {
+          throw new Error('Falha no envio');
+        }
+      } catch (err) {
+        status.style.color = '#f59e0b';
+        status.innerHTML = 'Clica aqui para concluir o envio diretamente pelo teu e-mail: <a href="mailto:rafaelquiosa5@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent('Nome: ' + name + '\nEmail: ' + email + '\nPaís: ' + country + '\n\n' + message) + '" style="text-decoration:underline; color:var(--cyan);">Enviar agora</a>.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Enviar Mensagem';
+      }
+    });
+  </script>
+</body>
+</html>

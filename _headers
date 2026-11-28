@@ -1,0 +1,12 @@
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/gestao-va-9f4k2x.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/.env
+  X-Robots-Tag: noindex, nofollow, noarchive

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Acesso Restrito | Viralizou Angola</title>
+  <meta name="description" content="Área privada de administração.">
+  <meta property="og:title" content="Acesso Restrito | Viralizou Angola">
+  <meta property="og:description" content="Área privada de administração.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/banner.png">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8055697570320744" crossorigin="anonymous"></script>
+</head><body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Logótipo Viralizou Angola">
+        <span class="brand-name">Viralizou Angola</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" >Início</a></li>
+        <li><a href="noticias.html" >Notícias</a></li>
+        <li><a href="sobre.html" >Sobre</a></li>
+        <li><a href="contacto.html" >Contacto</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://www.youtube.com/@ViralizouAngolaA" target="_blank" rel="noopener" class="btn btn-youtube" style="padding: 8px 14px; font-size: 0.85rem;">▶ YouTube</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="login-box" id="loginSection">
+      <span class="slogan-badge">Segurança Reforçada</span>
+      <h1 style="font-size: 1.5rem; margin: 10px 0 8px;">Painel Privado</h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;" id="authModeText">
+        Autenticação protegida contra leitura de código-fonte e tentativas de força bruta.
+      </p>
+
+      <div class="security-notice" id="setupNotice">
+        <strong>Modo Local / Primeiro Acesso:</strong> Define a tua palavra-passe mestre (mínimo 10 caracteres com letras e números). Para sincronizar publicações em tempo real para todos os visitantes do mundo, ativa o Firebase em <code>js/firebase-config.js</code>.
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group" id="emailGroup" style="display: none;">
+          <label for="adminEmailInput">E-mail de Administrador</label>
+          <input type="email" id="adminEmailInput" class="form-control" autocomplete="username" placeholder="rafaelquiosa5@gmail.com">
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassInput" id="passLabel">Palavra-passe Mestre</label>
+          <input type="password" id="adminPassInput" class="form-control" autocomplete="current-password" minlength="8" placeholder="••••••••••" required>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%;">Autenticar</button>
+      </form>
+
+      <p id="loginError" style="color: #ef4444; font-size: 0.85rem; margin-top: 12px; display: none;"></p>
+    </section>
+
+    <div id="dashboardSection" style="display: none;">
+      <div class="section-header" style="margin-top: 28px;">
+        <h1 class="section-title">Painel de Publicação Blindado</h1>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline" id="changePassBtn">🔑 Redefinir Senha</button>
+          <button type="button" class="btn btn-danger" id="logoutBtn">Terminar Sessão</button>
+        </div>
+      </div>
+
+      <section class="admin-panel">
+        <span class="slogan-badge">Nova Publicação</span>
+        <h2 style="font-size: 1.3rem;">Publicar Notícia nos Quadros</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Todos os campos passam por sanitização automática contra injeção de scripts (XSS).
+        </p>
+
+        <form id="publishForm" style="margin-top: 18px;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="postTitle">Título da Notícia *</label>
+              <input type="text" id="postTitle" class="form-control" maxlength="160" placeholder="Ex: O que aconteceu no episódio de hoje..." required>
+            </div>
+
+            <div class="form-group">
+              <label for="postCategory">Categoria / Quadro *</label>
+              <select id="postCategory" class="form-control" required>
+                <option value="Reality Shows">Reality Shows</option>
+                <option value="Polémicas">Polémicas</option>
+                <option value="Entrevistas">Entrevistas</option>
+                <option value="Momentos Engraçados">Momentos Engraçados</option>
+                <option value="Tecnologia & Apps">Tecnologia & Apps (Alto RPM)</option>
+                <option value="Trabalho Remoto & Finanças">Trabalho Remoto & Finanças (Alto RPM)</option>
+                <option value="Tutoriais Digitais">Tutoriais Digitais (Alto RPM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="postImageFile">Escolher Foto do Dispositivo (PNG, JPG, WEBP - Máx 3MB)</label>
+              <input type="file" id="postImageFile" class="form-control" accept="image/png,image/jpeg,image/webp">
+            </div>
+
+            <div class="form-group">
+              <label for="postImageUrl">Ou colar Link HTTPS da Imagem</label>
+              <input type="url" id="postImageUrl" class="form-control" placeholder="https://...">
+            </div>
+          </div>
+
+          <div id="imagePreviewWrap" class="preview-box" style="display:none; margin-bottom: 14px;">
+            <img id="imagePreview" src="" alt="Pré-visualização da foto">
+          </div>
+
+          <div class="form-group">
+            <label for="postExcerpt">Resumo Curto (aparece no quadro da notícia) *</label>
+            <input type="text" id="postExcerpt" class="form-control" maxlength="240" placeholder="Escreve uma frase chamativa para atrair cliques..." required>
+          </div>
+
+          <div class="form-group">
+            <label for="postContent">Texto Completo da Notícia * (Escreve <code>[CONTINUA]</code> para paginação de 2 páginas)</label>
+            <textarea id="postContent" rows="6" class="form-control" placeholder="Escreve aqui todos os detalhes da notícia..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="postYoutube">Link HTTPS do Vídeo no YouTube (Opcional)</label>
+            <input type="url" id="postYoutube" class="form-control" placeholder="https://www.youtube.com/@ViralizouAngolaA">
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button type="submit" id="publishSubmitBtn" class="btn btn-primary">🚀 Publicar Notícia Agora</button>
+            <button type="button" class="btn btn-outline" id="resetDefaultBtn">Restaurar Notícias Exemplo</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="section-header">
+        <h2 class="section-title">Gerir Notícias Publicadas</h2>
+      </div>
+      <div class="news-grid" id="adminManageGrid"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom: 12px;">
+            <img src="assets/logo.png" alt="Viralizou Angola">
+            <span class="brand-name">Viralizou Angola</span>
+          </a>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Se está a dar que falar, está aqui! Entretenimento, reality shows, entrevistas, polémicas e dicas digitais para todo o mundo lusófono.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Página Inicial</a></li>
+            <li><a href="noticias.html">Notícias</a></li>
+            <li><a href="sobre.html">Sobre Nós</a></li>
+            <li><a href="contacto.html">Contacto & Parcerias</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal & Transparência</h4>
+          <ul class="footer-links">
+            <li><a href="privacidade.html">Política de Privacidade</a></li>
+            <li><a href="privacidade.html#termos">Termos de Uso</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Segue-nos nas Redes</h4>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="https://www.youtube.com/@ViralizouAngolaA" target="_blank" rel="noopener" class="btn btn-youtube">
+              ▶ YouTube Oficial
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="btn btn-facebook">
+              f Página no Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 Viralizou Angola. Todos os direitos reservados. Conteúdo em Português para Angola, Brasil, Portugal, Moçambique, Cabo Verde e toda a Lusofonia.
+      </div>
+    </div>
+  </footer>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const HASH_KEY = 'va_sec_hash_v5';
+    const SALT_KEY = 'va_sec_salt_v5';
+    const ATTEMPTS_KEY = 'va_sec_attempts_v5';
+    const LOCK_UNTIL_KEY = 'va_sec_lock_until_v5';
+    const SESSION_TOKEN_KEY = 'va_sec_session_v5';
+
+    let uploadedBase64 = '';
+
+    async function hashPassword(password, salt) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(salt + ':' + password);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    function generateSalt() {
+      const arr = new Uint8Array(16);
+      crypto.getRandomValues(arr);
+      return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function isStrongPassword(pwd) {
+      return pwd.length >= 10 && /[A-Za-z]/.test(pwd) && /[0-9]/.test(pwd);
+    }
+
+    function checkLockout() {
+      const lockUntil = parseInt(localStorage.getItem(LOCK_UNTIL_KEY) || '0', 10);
+      const now = Date.now();
+      const btn = document.getElementById('loginSubmitBtn');
+      const errEl = document.getElementById('loginError');
+
+      if (lockUntil > now) {
+        const secs = Math.ceil((lockUntil - now) / 1000);
+        btn.disabled = true;
+        errEl.style.display = 'block';
+        errEl.textContent = `Bloqueio de segurança ativo por excesso de tentativas. Aguarda ${secs} segundos.`;
+        return true;
+      } else {
+        btn.disabled = false;
+        return false;
+      }
+    }
+
+    function updateLoginUI() {
+      if (isFirebaseActive()) {
+        document.getElementById('emailGroup').style.display = 'flex';
+        document.getElementById('adminEmailInput').required = true;
+        document.getElementById('setupNotice').style.display = 'none';
+        document.getElementById('authModeText').textContent = 'Autenticação de Servidor Ativa (Firebase Auth).';
+        document.getElementById('changePassBtn').style.display = 'none';
+        return;
+      }
+
+      const hasHash = Boolean(localStorage.getItem(HASH_KEY));
+      const setupNotice = document.getElementById('setupNotice');
+      const passLabel = document.getElementById('passLabel');
+      const btn = document.getElementById('loginSubmitBtn');
+
+      if (!hasHash) {
+        setupNotice.style.display = 'block';
+        passLabel.textContent = 'Criar Nova Palavra-passe Mestre (letras + números, mín. 10)';
+        btn.textContent = 'Configurar e Entrar';
+      } else {
+        setupNotice.style.display = 'none';
+        passLabel.textContent = 'Palavra-passe Mestre';
+        btn.textContent = 'Autenticar';
+      }
+    }
+
+    function checkAuth() {
+      if (isFirebaseActive()) {
+        initFirebaseIfNeeded();
+        firebase.auth().onAuthStateChanged(user => {
+          document.getElementById('loginSection').style.display = user ? 'none' : 'block';
+          document.getElementById('dashboardSection').style.display = user ? 'block' : 'none';
+          if (user) renderAdminGrid();
+          else updateLoginUI();
+        });
+        return;
+      }
+
+      const isLogged = sessionStorage.getItem(SESSION_TOKEN_KEY) === 'authenticated';
+      document.getElementById('loginSection').style.display = isLogged ? 'none' : 'block';
+      document.getElementById('dashboardSection').style.display = isLogged ? 'block' : 'none';
+      if (isLogged) {
+        renderAdminGrid();
+      } else {
+        updateLoginUI();
+        checkLockout();
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (checkLockout()) return;
+
+      const input = document.getElementById('adminPassInput').value;
+      const errEl = document.getElementById('loginError');
+
+      if (isFirebaseActive()) {
+        initFirebaseIfNeeded();
+        const email = document.getElementById('adminEmailInput').value.trim();
+        try {
+          await firebase.auth().signInWithEmailAndPassword(email, input);
+          document.getElementById('adminPassInput').value = '';
+          errEl.style.display = 'none';
+        } catch (err) {
+          errEl.style.display = 'block';
+          errEl.textContent = 'Falha na autenticação: verifica o e-mail e a palavra-passe.';
+        }
+        return;
+      }
+
+      const storedHash = localStorage.getItem(HASH_KEY);
+      const storedSalt = localStorage.getItem(SALT_KEY);
+
+      if (!storedHash || !storedSalt) {
+        if (!isStrongPassword(input)) {
+          errEl.style.display = 'block';
+          errEl.textContent = 'A palavra-passe deve ter pelo menos 10 caracteres, incluindo letras e números.';
+          return;
+        }
+        const newSalt = generateSalt();
+        const newHash = await hashPassword(input, newSalt);
+        localStorage.setItem(SALT_KEY, newSalt);
+        localStorage.setItem(HASH_KEY, newHash);
+        sessionStorage.setItem(SESSION_TOKEN_KEY, 'authenticated');
+        document.getElementById('adminPassInput').value = '';
+        errEl.style.display = 'none';
+        checkAuth();
+        return;
+      }
+
+      const candidateHash = await hashPassword(input, storedSalt);
+      if (candidateHash === storedHash) {
+        localStorage.removeItem(ATTEMPTS_KEY);
+        localStorage.removeItem(LOCK_UNTIL_KEY);
+        sessionStorage.setItem(SESSION_TOKEN_KEY, 'authenticated');
+        document.getElementById('adminPassInput').value = '';
+        errEl.style.display = 'none';
+        checkAuth();
+      } else {
+        const attempts = parseInt(localStorage.getItem(ATTEMPTS_KEY) || '0', 10) + 1;
+        localStorage.setItem(ATTEMPTS_KEY, String(attempts));
+        document.getElementById('adminPassInput').value = '';
+
+        if (attempts >= 3) {
+          localStorage.setItem(LOCK_UNTIL_KEY, String(Date.now() + 5 * 60 * 1000));
+          localStorage.setItem(ATTEMPTS_KEY, '0');
+          checkLockout();
+        } else {
+          errEl.style.display = 'block';
+          errEl.textContent = `Credenciais inválidas. Tentativa ${attempts} de 3 antes do bloqueio temporário.`;
+        }
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      if (isFirebaseActive()) {
+        await firebase.auth().signOut();
+      } else {
+        sessionStorage.removeItem(SESSION_TOKEN_KEY);
+        checkAuth();
+      }
+    });
+
+    document.getElementById('changePassBtn').addEventListener('click', async () => {
+      const newPass = prompt('Digita a nova palavra-passe (mínimo 10 caracteres, letras e números):');
+      if (newPass === null) return;
+      if (!isStrongPassword(newPass)) {
+        alert('Senha fraca. Usa pelo menos 10 caracteres com letras e números.');
+        return;
+      }
+      const newSalt = generateSalt();
+      const newHash = await hashPassword(newPass, newSalt);
+      localStorage.setItem(SALT_KEY, newSalt);
+      localStorage.setItem(HASH_KEY, newHash);
+      alert('Palavra-passe atualizada com criptografia SHA-256!');
+    });
+
+    async function renderAdminGrid() {
+      const container = document.getElementById('adminManageGrid');
+      const posts = await fetchPostsAsync();
+      container.innerHTML = posts.map(post => `
+        <article class="news-card">
+          <div class="card-thumb">
+            <img src="${escapeHtml(sanitizeImageUrl(post.image))}" alt="${escapeHtml(post.title)}" onerror="this.src='assets/banner.png'">
+            <span class="card-badge">${escapeHtml(post.category)}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>${escapeHtml(post.date)}</span>
+            </div>
+            <h3 class="card-title">${escapeHtml(post.title)}</h3>
+            <div class="card-footer">
+              <a href="artigo.html?id=${encodeURIComponent(post.id)}" target="_blank" class="read-more">Ver no site →</a>
+              <button class="btn btn-danger" onclick="adminDeletePost('${escapeHtml(post.id)}')">Eliminar</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function adminDeletePost(id) {
+      if (!confirm('Tens a certeza que desejas eliminar esta notícia?')) return;
+      if (isFirebaseActive()) {
+        try {
+          await firebase.firestore().collection('noticias').doc(id).delete();
+          renderAdminGrid();
+          return;
+        } catch (err) {
+          alert('Erro de permissão no servidor ao eliminar.');
+          return;
+        }
+      }
+      const updated = getPosts().filter(p => p.id !== id);
+      savePosts(updated);
+      renderAdminGrid();
+    }
+
+    document.getElementById('postImageFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+        alert('Formato inválido. Usa apenas PNG, JPG ou WEBP.');
+        e.target.value = '';
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        alert('A imagem excede o limite de 3MB.');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedBase64 = evt.target.result;
+        const preview = document.getElementById('imagePreview');
+        preview.src = uploadedBase64;
+        document.getElementById('imagePreviewWrap').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('publishForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('postTitle').value.trim();
+      const category = document.getElementById('postCategory').value;
+      const urlInput = document.getElementById('postImageUrl').value.trim();
+      const excerpt = document.getElementById('postExcerpt').value.trim();
+      const content = document.getElementById('postContent').value.trim();
+      const youtubeUrl = sanitizeExternalUrl(document.getElementById('postYoutube').value.trim());
+
+      const finalImage = sanitizeImageUrl(uploadedBase64 || urlInput || 'assets/banner.png');
+      const highRpmCategories = ['Tecnologia & Apps', 'Trabalho Remoto & Finanças', 'Tutoriais Digitais'];
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+
+      const newPost = {
+        id: 'post-' + Date.now(),
+        title,
+        category,
+        highRpm: highRpmCategories.includes(category),
+        date: 'Hoje • ' + timeStr,
+        readTime: Math.max(2, Math.ceil(content.split(' ').length / 180)) + ' min de leitura',
+        image: finalImage,
+        excerpt,
+        content,
+        youtubeUrl,
+        createdAt: Date.now()
+      };
+
+      if (isFirebaseActive()) {
+        try {
+          await firebase.firestore().collection('noticias').doc(newPost.id).set(newPost);
+          e.target.reset();
+          uploadedBase64 = '';
+          document.getElementById('imagePreviewWrap').style.display = 'none';
+          alert('Notícia publicada no servidor com sucesso!');
+          renderAdminGrid();
+          return;
+        } catch (err) {
+          alert('Erro ao publicar no servidor: verifica as permissões do Firestore.');
+          return;
+        }
+      }
+
+      const posts = getPosts();
+      posts.unshift(newPost);
+      savePosts(posts);
+
+      e.target.reset();
+      uploadedBase64 = '';
+      document.getElementById('imagePreviewWrap').style.display = 'none';
+      alert('Notícia publicada e sanitizada com sucesso!');
+      renderAdminGrid();
+    });
+
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      if (confirm('Desejas restaurar as notícias iniciais de exemplo?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderAdminGrid();
+      }
+    });
+
+    setInterval(checkLockout, 1000);
+    checkAuth();
+  </script>
+</body>
+</html>
